@@ -3,6 +3,11 @@ import { alertObj } from "../utils/alerts/alert";
 import { type IProject } from "../types/projectInterface";
 
 
+export const getPublicProjects = async (): Promise<IProject[]> => {
+    const response = await api.get('/projects');
+    return response.data;
+}
+
 export const getProjects = async () : Promise<IProject[]> => {
     try {
         const response = await api.get('/projects');

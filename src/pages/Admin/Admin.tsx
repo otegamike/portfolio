@@ -41,6 +41,19 @@ const Admin: React.FC = () => {
   }
 
   useEffect(() => {
+    const link = document.createElement('link');
+    link.id = 'admin-fonts';
+    link.rel = 'stylesheet';
+    link.href =
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Turret+Road:wght@200;300;400;500;700;800&family=Silkscreen:wght@400;700&display=swap';
+    document.head.appendChild(link);
+
+    return () => {
+      document.getElementById('admin-fonts')?.remove();
+    };
+  }, []);
+
+  useEffect(() => {
     if (isAuthenticated) {
       const loadStats = async () => {
         try {

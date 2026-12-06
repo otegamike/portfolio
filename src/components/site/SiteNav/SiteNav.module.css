@@ -1,0 +1,142 @@
+.desktopWrap {
+  position: sticky;
+  z-index: 80;
+  top: max(0.8rem, env(safe-area-inset-top));
+  width: min(calc(100% - 2 * var(--gutter)), var(--container));
+  margin: 0.8rem auto;
+  pointer-events: none;
+}
+
+.desktopNav {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.55rem 0.4rem 1rem;
+  border: 1px solid color-mix(in srgb, white 70%, var(--sea));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--surface-strong) 62%, transparent);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--ink) 8%, transparent), inset 0 1px color-mix(in srgb, white 85%, transparent);
+  backdrop-filter: blur(20px) saturate(1.45);
+  pointer-events: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink) !important;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: none !important;
+}
+
+.brandMark {
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--mist);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: -0.08em;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+}
+
+.link,
+.mobileLink {
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.link:hover,
+.link[aria-current='location'],
+.mobileLink[aria-current='location'] {
+  color: var(--sea-deep);
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.68rem 0.95rem;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--mist) !important;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.mobileNav {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .desktopWrap {
+    top: max(0.6rem, env(safe-area-inset-top));
+    width: calc(100% - 1.25rem);
+    margin: 0.6rem auto;
+  }
+
+  .desktopNav {
+    min-height: 3.15rem;
+    padding-left: 0.7rem;
+  }
+
+  .links,
+  .contact {
+    display: none;
+  }
+
+  .mobileNav {
+    position: fixed;
+    z-index: 80;
+    right: 1rem;
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    left: 1rem;
+    display: flex;
+    justify-content: space-around;
+    gap: 0.25rem;
+    padding: 0.35rem 0.45rem;
+    border: 1px solid color-mix(in srgb, white 70%, var(--sea));
+    border-radius: var(--radius-control);
+    background: color-mix(in srgb, var(--surface-strong) 70%, transparent);
+    box-shadow: 0 12px 35px color-mix(in srgb, var(--ink) 13%, transparent), inset 0 1px color-mix(in srgb, white 85%, transparent);
+    backdrop-filter: blur(22px) saturate(1.4);
+  }
+
+  .mobileLink {
+    flex: 1;
+    padding: 0.5rem 0.2rem;
+    font-size: 0.7rem;
+  }
+
+  .mobileLink[aria-current='location'] {
+    border-radius: var(--radius-control);
+    background: color-mix(in srgb, var(--sea) 13%, transparent);
+    color: var(--sea-deep);
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .mobileLink {
+    transition: none;
+  }
+}

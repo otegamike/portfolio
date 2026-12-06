@@ -1,0 +1,41 @@
+.section {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header {
+  max-width: 680px;
+}
+
+.body {
+  max-width: 680px;
+  margin-top: var(--space-5);
+}
+
+.body p + p {
+  margin-top: var(--space-3);
+}
+
+.body p:first-child {
+  color: var(--ink);
+  font-size: var(--text-lg);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.separator {
+  color: var(--border-strong);
+}
+
+.location {
+  color: var(--muted);
+  font-weight: 500;
+}

@@ -1,0 +1,318 @@
+html.portfolio-root {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body.portfolio-body {
+  background: #e4ecea;
+  overflow-x: hidden;
+}
+
+body.portfolio-body[data-portfolio-theme='dark'] {
+  background: #0e1f21;
+}
+
+.site {
+  --mist: #e4ecea;
+  --ink: #16282a;
+  --sea: #2a8c82;
+  --sea-deep: #1f746b;
+  --sage: #a9cbbf;
+  --sand: #d9c9a8;
+
+  --surface: #f4f9f7;
+  --surface-strong: #ffffff;
+  --surface-muted: #ebf2ef;
+  --border: rgba(22, 40, 42, 0.14);
+  --border-strong: rgba(22, 40, 42, 0.24);
+  --muted: #4f6b68;
+  --link: #1f746b;
+  --action: #1f746b;
+  --action-ink: #ffffff;
+  --glass-tint: rgb(228 236 234 / 0.24);
+  --glass-control: rgb(228 236 234 / 0.38);
+  --shadow: 0 18px 50px rgba(22, 40, 42, 0.1);
+  --footer-bg: #16282a;
+  --footer-ink: #e4ecea;
+  --footer-muted: #a9cbbf;
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --text-sm: clamp(0.9rem, 0.86rem + 0.18vw, 0.98rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.12rem, 1.02rem + 0.45vw, 1.3rem);
+  --text-xl: clamp(1.35rem, 1.18rem + 0.8vw, 1.7rem);
+  --text-2xl: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem);
+  --text-3xl: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+  --text-4xl: clamp(2.8rem, 1.7rem + 5vw, 5.2rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+
+  --radius-control: 999px;
+  --radius-panel: 20px;
+  --radius-media: 14px;
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --lg-fill: var(--action);
+  --lg-on: var(--sea-deep);
+  --lg-off: var(--sage);
+  --lg-foreground: var(--ink);
+  --lg-glass: var(--glass-tint);
+  --lg-blur: 14px;
+  --lg-glass-bend: 0.8;
+  --lg-glass-dispersion: 0.55;
+  --lg-rim-shine: 0.65;
+
+  min-height: 100vh;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+.site[data-theme='dark'] {
+  --mist: #0e1f21;
+  --ink: #e3eeeb;
+  --sea: #5cc2b5;
+  --sea-deep: #8adbd0;
+  --sage: #2c4a45;
+  --sand: #cbb98f;
+
+  --surface: #132729;
+  --surface-strong: #183234;
+  --surface-muted: #183234;
+  --border: rgba(227, 238, 235, 0.16);
+  --border-strong: rgba(227, 238, 235, 0.28);
+  --muted: #a8c2bd;
+  --link: #8adbd0;
+  --action: #1f746b;
+  --action-ink: #ffffff;
+  --glass-tint: rgb(14 31 33 / 0.3);
+  --glass-control: rgb(14 31 33 / 0.46);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --footer-bg: #081517;
+  --footer-ink: #e3eeeb;
+  --footer-muted: #a8c2bd;
+
+  --lg-fill: var(--action);
+  --lg-on: var(--sea-deep);
+  --lg-off: var(--sage);
+  --lg-foreground: var(--ink);
+  --lg-glass: var(--glass-tint);
+
+  color-scheme: dark;
+}
+
+.site *,
+.site *::before,
+.site *::after {
+  box-sizing: border-box;
+}
+
+.site h1,
+.site h2,
+.site h3,
+.site h4 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.site p {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.68;
+  letter-spacing: normal;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.site ul,
+.site ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site img {
+  display: block;
+  max-width: 100%;
+}
+
+.site a {
+  color: var(--link);
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.site a:hover {
+  color: var(--sea-deep);
+  text-decoration-color: currentColor;
+}
+
+.site ::selection {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--sea-deep);
+  outline-offset: 3px;
+}
+
+.site section {
+  position: relative;
+  padding: 0;
+  scroll-margin-top: 6rem;
+}
+
+.site section.section {
+  padding-block: clamp(5.25rem, 9vw, 8rem);
+}
+
+.site section.hero {
+  padding: clamp(3rem, 6vh, 4.5rem) 0 clamp(4rem, 8vh, 6rem);
+  scroll-margin-top: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+.sectionTight {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  color: var(--sea-deep);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sectionTitle {
+  max-width: 20ch;
+  font-size: var(--text-3xl);
+}
+
+.sectionIntro {
+  max-width: 58ch;
+  margin-top: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.rule {
+  height: 1px;
+  border: 0;
+  background: var(--border);
+}
+
+.tapTarget {
+  position: relative;
+}
+
+.tapTarget::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--mist);
+  font-size: var(--text-sm);
+  transform: translateY(-160%);
+  transition: transform 160ms ease;
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .site section.section {
+    padding-block: clamp(4rem, 10vw, 5.5rem);
+  }
+
+  .site section.hero {
+    padding: 2rem 0 4rem;
+  }
+
+  .section {
+    padding-block: clamp(3.25rem, 8vw, 5rem);
+  }
+
+  .sectionTight {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .sectionTitle {
+    font-size: var(--text-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.portfolio-root {
+    scroll-behavior: auto;
+  }
+
+  .skipLink {
+    transition: none;
+  }
+}
