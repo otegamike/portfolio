@@ -10,7 +10,7 @@ export const fallbackProjects: IProject[] = [
       'https://res.cloudinary.com/dgaprn7ur/image/upload/v1785513117/AgenticApp-4_nitkd4.png',
     ],
     description:
-      'I founded and built AgenticApp.CV end to end. It runs paid subscriptions through Paystack, meters AI credits with rate limits, and exports ATS-safe PDFs from HTML templates through React-PDF. The employer job board creates unique application links, asks screening questions, and scores applicants against the job description. A Zustand store cut repeated API calls by 40% in testing.',
+      'I founded and run AgenticApp.CV, a paid résumé platform I built end to end. It combines Groq-powered résumé and cover-letter generation and ATS scoring with a template editor, employer job board and Paystack subscriptions. Its HTML and Mustache templates moved to client-side PDF rendering; a Zustand resume and template store reduced repeated API calls by 40%. Active users grew over 200%.',
     techStack: [
       'Next.js 16',
       'React 19',
@@ -18,7 +18,9 @@ export const fallbackProjects: IProject[] = [
       'MongoDB',
       'NextAuth.js',
       'Google OAuth',
-      'React-PDF',
+      'Mustache',
+      'html2canvas',
+      'jsPDF',
       'Zustand',
       'Paystack',
       'Groq SDK',
@@ -28,7 +30,7 @@ export const fallbackProjects: IProject[] = [
     features: [
       'Paystack subscriptions',
       'AI credits with endpoint rate limits',
-      'ATS pipeline with React-PDF export',
+      'ATS pipeline and client-side PDF export',
       'Employer job board and match scoring',
       'Google OAuth via NextAuth',
       'Resume editor and template gallery',

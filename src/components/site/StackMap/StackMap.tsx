@@ -1,4 +1,4 @@
-import { stackMap } from '../../../content/portfolio';
+import { skillGroups } from '../../../content/career';
 import styles from './StackMap.module.css';
 
 export const StackMap = () => (
@@ -8,17 +8,18 @@ export const StackMap = () => (
         <span className="eyebrow">Stack</span>
         <h2 className="sectionTitle">What I build with</h2>
         <p className={styles.intro}>
-          Technologies I can go deep on, and the project that proves each one.
+          The tools behind my product work, organized by the problems they help me solve.
         </p>
       </div>
 
       <ul className={styles.grid}>
-        {stackMap.map((item) => (
-          <li key={item.name}>
-            <a className={styles.item} href={item.href}>
-              <span className={styles.name}>{item.name}</span>
-              <span className={styles.project}>{item.project}</span>
-            </a>
+        {skillGroups.map((group) => (
+          <li className={styles.group} key={group.title}>
+            <h3>{group.title}</h3>
+            <div className={styles.skills}>
+              {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
+            </div>
+            <p className={styles.proof}>Related work: {group.relatedWork}</p>
           </li>
         ))}
       </ul>

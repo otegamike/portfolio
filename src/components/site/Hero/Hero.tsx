@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { hero, site } from '../../../content/portfolio';
 import type { IProject } from '../../../types/projectInterface';
 import styles from './Hero.module.css';
@@ -148,6 +149,9 @@ const ParticleField = ({ paused }: { paused: boolean }) => {
 
 export const Hero = ({ projects }: HeroProps) => {
   const [activeFeature, setActiveFeature] = useState<FeatureId>('agentic');
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const resumeTriggerRef = useRef<HTMLButtonElement>(null);
+  const resumeCloseRef = useRef<HTMLButtonElement>(null);
   const [motionPaused, setMotionPaused] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -171,6 +175,23 @@ export const Hero = ({ projects }: HeroProps) => {
   });
   const details = featureDetails[activeFeature];
 
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    resumeCloseRef.current?.focus();
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setResumeOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+      resumeTriggerRef.current?.focus();
+    };
+  }, [resumeOpen]);
+
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
       <ParticleField paused={motionPaused} />
@@ -178,8 +199,6 @@ export const Hero = ({ projects }: HeroProps) => {
       <div className="container">
         <div className={styles.meta}>
           <span className={styles.kicker}>Full-stack engineer</span>
-          <span className={styles.metaRule} aria-hidden="true" />
-          <span>{site.location}</span>
         </div>
 
         <div className={styles.grid}>
@@ -193,14 +212,16 @@ export const Hero = ({ projects }: HeroProps) => {
               <a className={styles.primary} href="#work">
                 Explore my work <span aria-hidden="true">↘</span>
               </a>
-              <a className={styles.textLink} href={site.resumeUrl} target="_blank" rel="noopener noreferrer">
-                Download résumé <span aria-hidden="true">↗</span>
-              </a>
+              <button
+                ref={resumeTriggerRef}
+                className={styles.textLink}
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setResumeOpen(true)}
+              >
+                View résumé <span aria-hidden="true">↗</span>
+              </button>
             </div>
-            <p className={styles.location}>
-              <span className={styles.availabilityDot} aria-hidden="true" />
-              Available for remote roles · GMT+1
-            </p>
           </div>
 
           <div
@@ -213,51 +234,37 @@ export const Hero = ({ projects }: HeroProps) => {
             }}
           >
             <div className={styles.orbit} aria-hidden="true" />
-            <div className={`${styles.metric} ${styles.metricTop}`}>
-              <strong>{activeFeature === 'agentic' ? '200%+' : activeFeature === 'bloome' ? 'PWA' : '3 days'}</strong>
-              <span>{activeFeature === 'agentic' ? 'active user growth' : activeFeature === 'bloome' ? 'installable with push' : 'actionable outlook'}</span>
-            </div>
-            <article className={styles.productCard}>
-              <div className={styles.cardTop}>
-                <span className={styles.windowDots} aria-hidden="true"><i /><i /><i /></span>
-                <span>PRODUCT SNAPSHOT</span>
-              </div>
-              <div className={styles.preview}>
-                {activeProject?.previews[0] ? (
-                  <img src={activeProject.previews[0]} alt={`${activeProject.title} interface preview`} />
-                ) : activeFeature === 'bloome' ? (
-                  <div className={styles.calendarPreview} aria-label="Cycle calendar illustration">
-                    <div><span>JUNE 2026</span><strong>Cycle day 12</strong></div>
-                    <div className={styles.calendarDays} aria-hidden="true">
-                      {Array.from({ length: 14 }, (_, index) => (
-                        <i key={index} className={index === 11 ? styles.calendarActive : index < 4 ? styles.calendarPeriod : ''}>{index + 1}</i>
-                      ))}
-                    </div>
-                    <small>Reminder set · 8:00 AM</small>
+            <div className={styles.productCardWrapper}>
+              <article className={styles.productCard}>
+                <div className={styles.cardTop}>
+                  <span className={styles.windowDots} aria-hidden="true"><i /><i /><i /></span>
+                  <span>PRODUCT SNAPSHOT</span>
+                </div>
+                <div className={styles.preview}>
+                  {activeFeature === 'bloome' ? (
+                    <img className={styles.bloomePreview} src="/images/bloome/hero-home.png" alt="Bloome desktop home screen with the cycle calendar, taken and missed day states, and pack progress" />
+                  ) : activeProject?.previews[0] ? (
+                    <img src={activeProject.previews[0]} alt={`${activeProject.title} interface preview`} />
+                  ) : (
+                    <div className={styles.emptyPreview}>{details.title}</div>
+                  )}
+                </div>
+                <div className={styles.productInfo}>
+                  <div>
+                    <p className={styles.productEyebrow}>{details.title}</p>
+                    <p className={styles.productDescription}>{details.subtitle}</p>
                   </div>
-                ) : (
-                  <div className={styles.emptyPreview}>{details.title}</div>
-                )}
-              </div>
-              <div className={styles.productInfo}>
-                <div>
-                  <p className={styles.productEyebrow}>{details.title}</p>
-                  <p className={styles.productDescription}>{details.subtitle}</p>
+                  <div className={styles.metricBottom}>
+                    <strong>{details.metric}</strong>
+                    <span>{details.metricLabel}</span>
+                  </div>
                 </div>
-                <div className={styles.metricBottom}>
-                  <strong>{details.metric}</strong>
-                  <span>{details.metricLabel}</span>
+                <div className={styles.tags}>
+                  {details.tags.map((tag) => <span key={tag}>{tag}</span>)}
                 </div>
-              </div>
-              <div className={styles.tags}>
-                {details.tags.map((tag) => <span key={tag}>{tag}</span>)}
-              </div>
-            </article>
-            <div className={`${styles.metric} ${styles.metricBottomFloat}`}>
-              <strong>{activeFeature === 'agentic' ? '−40%' : activeFeature === 'bloome' ? '3 themes' : '24h'}</strong>
-              <span>{activeFeature === 'agentic' ? 'repeat API calls' : activeFeature === 'bloome' ? 'switchable styles' : 'hour-by-hour forecast'}</span>
+              </article>
             </div>
-              <div className={styles.featurePicker} role="group" aria-label="Featured project">
+            <div className={styles.featurePicker} role="group" aria-label="Featured project">
               {(Object.keys(featureDetails) as FeatureId[]).map((feature) => (
                 <button
                   key={feature}
@@ -281,6 +288,54 @@ export const Hero = ({ projects }: HeroProps) => {
       >
         {motionPaused ? 'Resume ambient motion' : 'Pause ambient motion'}
       </button>
+      {resumeOpen && createPortal((
+        <div
+          className={styles.resumeBackdrop}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setResumeOpen(false);
+          }}
+        >
+          <section
+            className={styles.resumeDialog}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-title"
+            onKeyDown={(event) => {
+              if (event.key !== 'Tab') return;
+              const focusable = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), [tabindex="0"]'));
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+              }
+            }}
+          >
+            <header className={styles.resumeHeader}>
+              <div>
+                <span className={styles.resumeEyebrow}>Curriculum vitae</span>
+                <h2 className={styles.resumeTitle} id="resume-title">Mike Imi · Résumé</h2>
+              </div>
+              <button ref={resumeCloseRef} className={styles.resumeClose} type="button" aria-label="Close résumé" onClick={() => setResumeOpen(false)}>
+                <span aria-hidden="true">×</span>
+              </button>
+            </header>
+            <div className={styles.resumePages} tabIndex={0} aria-label="Scrollable résumé pages">
+              <img src="/resume/mike-resume-page1.png" alt="Résumé, page 1 of 2" />
+              <img src="/resume/mike-resume-page2.png" alt="Résumé, page 2 of 2" />
+              <span className={styles.resumeMadeWith}>Made with AgenticApp.CV</span>
+            </div>
+            <footer className={styles.resumeFooter}>
+              <a className={styles.resumeDownload} href={site.resumeUrl} download="Mike-Imi-Resume.pdf">
+                Download résumé <span aria-hidden="true">↓</span>
+              </a>
+            </footer>
+          </section>
+        </div>
+      ), document.querySelector('.site') ?? document.body)}
     </section>
   );
 };

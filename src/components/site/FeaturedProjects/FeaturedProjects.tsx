@@ -47,12 +47,10 @@ export const FeaturedProjects = ({ projects }: FeaturedProjectsProps) => {
               <div className={styles.body}>
                 <h3 className={styles.cardTitle}>{project.title}</h3>
                 <p className={styles.desc}>{project.description}</p>
-                {project.features.length > 0 && (
-                  <p className={styles.featureLine}>
-                    {project.features.slice(0, 4).join(' · ')}
-                  </p>
-                )}
-                <ProjectLinks project={project} />
+                <p className={styles.featureLine}>
+                  {project.features.slice(0, 4).join(' · ')}
+                </p>
+                <ProjectLinks project={project} className={styles.links} />
               </div>
             </article>
           ))}

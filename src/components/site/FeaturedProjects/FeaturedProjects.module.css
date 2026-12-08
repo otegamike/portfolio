@@ -15,15 +15,18 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: var(--space-4);
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-4);
+  grid-auto-rows: min-content;
   align-items: stretch;
   margin-top: var(--space-5);
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
@@ -50,19 +53,17 @@
 }
 
 .body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  display: contents;
 }
 
 .body .cardTitle {
   font-size: var(--text-xl);
+  padding: var(--space-3) clamp(1.25rem, 3vw, 2rem) 0;
 }
 
 .body .desc {
   color: var(--muted);
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
 }
 
 .body .featureLine {
@@ -70,6 +71,17 @@
   color: var(--sea-deep);
   font-size: var(--text-sm);
   line-height: 1.5;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+}
+
+.body .featureLine:empty {
+  visibility: hidden;
+}
+
+.links {
+  align-self: end;
+  margin: 0;
+  padding: var(--space-3) clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
 }
 
 @media (max-width: 900px) {
@@ -79,7 +91,14 @@
 }
 
 @media (max-width: 480px) {
-  .body {
-    gap: var(--space-2);
+  .body .cardTitle,
+  .body .desc,
+  .body .featureLine,
+  .links {
+    padding-inline: 1.25rem;
+  }
+
+  .links {
+    padding-bottom: 1.25rem;
   }
 }

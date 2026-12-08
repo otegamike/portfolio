@@ -203,6 +203,7 @@ body.portfolio-body[data-portfolio-theme='dark'] {
   max-width: var(--container);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  padding-block: 2rem;
 }
 
 .section {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { IProject } from '../../../types/projectInterface';
+import { flagshipCopy } from '../../../content/career';
 import { ProjectLinks } from '../ProjectLinks/ProjectLinks';
 import styles from './Flagship.module.css';
 
@@ -21,25 +22,21 @@ export const Flagship = ({ project }: FlagshipProps) => {
         <div className={styles.header}>
           <span className="eyebrow">Flagship product</span>
           <h2 className={styles.title}>{project.title}</h2>
-          <p className={styles.lede}>{project.description}</p>
+          <p className={styles.lede}>{flagshipCopy.description}</p>
         </div>
 
         <div className={styles.grid}>
           <div className={styles.details}>
-            {project.features.length > 0 && (
-              <>
-                <h3 className={styles.subhead}>What I built</h3>
-                <ul className={styles.features}>
-                  {project.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </>
-            )}
+            <h3 className={styles.subhead}>What I built</h3>
+            <ul className={styles.features}>
+              {flagshipCopy.highlights.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
 
             <h3 className={styles.subhead}>Stack</h3>
             <ul className={styles.stack}>
-              {project.techStack.map((technology) => (
+              {flagshipCopy.techStack.map((technology) => (
                 <li key={technology}>{technology}</li>
               ))}
             </ul>

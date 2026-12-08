@@ -16,45 +16,44 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.5rem;
+  gap: 1rem 2.5rem;
   max-width: 980px;
   margin-top: var(--space-5);
+  list-style: none;
+}
+
+.group {
+  padding: 1.2rem 0;
   border-top: 1px solid var(--border);
 }
 
-.item {
+.group h3 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: -0.025em;
+}
+
+.skills {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--ink);
-  text-decoration: none;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
 }
 
-.name {
+.skills span {
+  padding: 0.4rem 0.62rem;
+  border: 1px solid color-mix(in srgb, var(--sea) 16%, var(--border));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
   color: var(--ink);
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: var(--text-xs);
 }
 
-.project {
+.proof {
+  margin-top: 0.85rem;
   color: var(--muted);
   font-size: var(--text-xs);
-  text-align: right;
-}
-
-.item:hover .name,
-.item:focus-visible .name {
-  color: var(--sea-deep);
-}
-
-.item:hover .project,
-.item:focus-visible .project {
-  color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 @media (max-width: 720px) {

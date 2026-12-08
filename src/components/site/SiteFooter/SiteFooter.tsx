@@ -14,7 +14,7 @@ export const SiteFooter = ({ theme, onThemeChange }: SiteFooterProps) => (
     <div className={`container ${styles.inner}`}>
       <div className={styles.identity}>
         <p className={styles.name}>{site.name}</p>
-        <p className={styles.note}>{site.location} · Full-stack engineer</p>
+        <p className={styles.note}>Full-stack engineer</p>
       </div>
 
       <nav className={styles.links} aria-label="Elsewhere">

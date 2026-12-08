@@ -1,7 +1,6 @@
 export const site = {
   name: 'Mike Imi',
   email: 'otegamike111@gmail.com',
-  location: 'Lagos, Nigeria',
   resumeUrl: '/resume/mike-resume.pdf',
   github: 'https://github.com/otegamike',
   linkedin: 'https://linkedin.com/in/mike-otega',
@@ -27,30 +26,9 @@ export const featuredTitles = ['Noterrific', 'FarmCast'] as const;
 
 export const flagshipTitle = 'AgenticApp.CV';
 
-export interface StackItem {
-  name: string;
-  project: string;
-  href: string;
-}
-
-export const stackMap: StackItem[] = [
-  { name: 'React', project: 'AgenticApp.CV', href: '#work' },
-  { name: 'Next.js', project: 'FarmCast', href: '#project-farmcast' },
-  { name: 'TypeScript', project: 'AgenticApp.CV', href: '#work' },
-  { name: 'Node.js and Express', project: 'Shopperific', href: '#project-shopperific' },
-  { name: 'MongoDB', project: 'Shopperific', href: '#project-shopperific' },
-  { name: 'NextAuth and Google OAuth', project: 'AgenticApp.CV', href: '#work' },
-  { name: 'Zustand', project: 'AgenticApp.CV', href: '#work' },
-  { name: 'React-PDF', project: 'AgenticApp.CV', href: '#work' },
-  { name: 'Paystack', project: 'AgenticApp.CV', href: '#work' },
-  { name: 'Framer Motion', project: 'Noterrific', href: '#project-noterrific' },
-  { name: 'CSS Modules', project: 'FarmCast', href: '#project-farmcast' },
-  { name: 'REST APIs', project: 'Bento Gridy', href: '#project-bento-gridy' },
-];
-
 export const about = {
   paragraphs: [
-    "I'm Mike Imi, a full-stack engineer in Lagos. I build and run products end to end: the interface, the API, the billing and the deployment.",
+    "I'm Mike Imi, a full-stack engineer with 4+ years of experience building products end to end: the interface, APIs, AI integrations, billing and deployment.",
     'AgenticApp.CV is the clearest example — I founded it, built it and still run it. Before that I built ecommerce, publishing, checkout and productivity tools for clients and for myself.',
     "I'm available for remote roles and freelance work.",
   ],

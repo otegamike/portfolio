@@ -9,7 +9,7 @@
     linear-gradient(135deg, color-mix(in srgb, var(--mist) 96%, white), var(--mist) 54%, color-mix(in srgb, var(--sage) 42%, var(--mist)));
 }
 
-.hero > .container {
+.hero>.container {
   position: relative;
   z-index: 1;
 }
@@ -148,10 +148,161 @@
 }
 
 .textLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--ink) !important;
+  font: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
-  text-decoration-color: color-mix(in srgb, var(--sea) 55%, transparent) !important;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--sea) 55%, transparent);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.textLink:hover {
+  color: var(--sea-deep) !important;
+}
+
+.resumeBackdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.resumeDialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 920px);
+  max-height: min(94vh, 1100px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, white 75%, var(--sea));
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 35px 100px color-mix(in srgb, var(--ink) 34%, transparent), inset 0 1px white;
+}
+
+.resumeHeader,
+.resumeFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+  background: color-mix(in srgb, var(--surface) 88%, var(--mist));
+}
+
+.resumeHeader {
+  border-bottom: 1px solid var(--border);
+}
+
+
+.resumeEyebrow {
+  color: var(--sea-deep, #1f746b);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+
+.resumeHeader h2 {
+  margin-top: 0.12rem;
+  color: var(--ink, #f6fffe);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: -0.035em;
+}
+
+.resumeClose {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.resumePages {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1rem;
+  width: auto;
+  height: min(62vh, 680px);
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  justify-self: center;
+  overflow: auto;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: color-mix(in srgb, var(--mist) 74%, var(--ink));
+  overscroll-behavior: contain;
+}
+
+.resumePages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 12px 38px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.resumeFooter {
+  border-top: 1px solid var(--border);
+}
+
+.resumeDownload {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--sea-deep) 36%, var(--border));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--glass-control) 72%, var(--surface-strong));
+  box-shadow: inset 0 1px color-mix(in srgb, white 75%, transparent), 0 4px 12px color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--sea-deep) !important;
+  backdrop-filter: blur(14px) saturate(1.25);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: none !important;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.resumeDownload:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--sea-deep) 62%, var(--border));
+  background: color-mix(in srgb, var(--glass-control) 86%, var(--surface-strong));
+  box-shadow: inset 0 1px color-mix(in srgb, white 78%, transparent), 0 7px 16px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.resumeMadeWith {
+  padding: 0.18rem 0.45rem;
+  color: var(--muted) !important;
+  font-size: 0.62rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+@media (max-height: 650px) {
+  .resumePages {
+    height: min(58vh, 460px);
+  }
 }
 
 .location {
@@ -173,10 +324,12 @@
 
 .visual {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-height: 550px;
-  align-content: center;
-  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
   perspective: 1000px;
 }
 
@@ -205,10 +358,19 @@
   transform: rotate(-38deg) scaleX(0.7);
 }
 
+.productCardWrapper {
+  position: relative;
+  display: flex;
+  width: min(100%, 500px);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .productCard {
   position: relative;
   z-index: 1;
-  width: min(100%, 500px);
+  width: 100%;
   padding: 1.15rem;
   border: 1px solid color-mix(in srgb, white 75%, var(--sea));
   border-radius: 24px;
@@ -248,7 +410,7 @@
 
 .preview {
   display: grid;
-  min-height: 250px;
+  min-height: 300px;
   place-items: center;
   overflow: hidden;
   margin-top: 1rem;
@@ -259,7 +421,7 @@
 
 .preview img {
   width: 100%;
-  height: 250px;
+  height: 300px;
   object-fit: cover;
 }
 
@@ -269,58 +431,9 @@
   font-size: var(--text-lg);
 }
 
-.calendarPreview {
-  width: 100%;
-  padding: 1rem 1.2rem;
-  background: color-mix(in srgb, var(--surface-strong) 88%, var(--sage));
-}
-
-.calendarPreview > div:first-child {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-}
-
-.calendarPreview strong {
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-}
-
-.calendarDays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.45rem;
-  margin-block: 0.9rem;
-}
-
-.calendarDays i {
-  display: grid;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-style: normal;
-}
-
-.calendarDays .calendarPeriod {
-  background: color-mix(in srgb, var(--sand) 50%, var(--surface));
-  color: var(--ink);
-}
-
-.calendarDays .calendarActive {
-  background: var(--sea-deep);
-  color: var(--surface-strong);
-}
-
-.calendarPreview small {
-  color: var(--sea-deep);
-  font-size: var(--text-xs);
+.preview .bloomePreview {
+  object-fit: contain;
+  background: var(--mist);
 }
 
 .productInfo {
@@ -415,23 +528,22 @@
 }
 
 .metricTop {
-  top: 2rem;
-  right: -0.4rem;
+  position: relative;
+  align-self: flex-end;
 }
 
 .metricBottomFloat {
-  bottom: 4rem;
-  left: -0.55rem;
+  position: relative;
+  align-self: flex-start;
 }
 
 .featurePicker {
-  position: absolute;
-  bottom: 1.6rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.4rem;
   width: 100%;
+  margin-top: 0.25rem;
 }
 
 .featureButton {
@@ -487,7 +599,7 @@
   }
 
   .visual {
-    min-height: 570px;
+    min-height: 0;
   }
 
   .orbit {
@@ -520,7 +632,7 @@
   }
 
   .visual {
-    min-height: 530px;
+    min-height: 0;
     margin-inline: -0.35rem;
   }
 
@@ -531,18 +643,16 @@
 
   .preview,
   .preview img {
-    min-height: 200px;
-    height: 200px;
+    min-height: 300px;
+    height: 300px;
   }
 
   .metricTop {
-    top: 0.3rem;
-    right: 0;
+    align-self: flex-end;
   }
 
   .metricBottomFloat {
-    bottom: 3.7rem;
-    left: 0;
+    align-self: flex-start;
   }
 
   .metric {
@@ -558,7 +668,6 @@
   }
 
   .featurePicker {
-    bottom: 1.5rem;
     gap: 0.25rem;
   }
 
@@ -574,6 +683,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .primary,
   .productCard,
   .featureButton {

@@ -15,6 +15,8 @@ import { StackMap } from '../components/site/StackMap/StackMap';
 import { About } from '../components/site/About/About';
 import { Contact } from '../components/site/Contact/Contact';
 import { SiteFooter } from '../components/site/SiteFooter/SiteFooter';
+import { BloomeCaseStudy } from '../components/site/BloomeCaseStudy/BloomeCaseStudy';
+import { AIWork } from '../components/site/AIWork/AIWork';
 
 const Home = () => {
   const projects = useProjects();
@@ -48,7 +50,9 @@ const Home = () => {
       <main id="main">
         <Hero projects={projects} />
         <Flagship project={flagship} />
+        <BloomeCaseStudy />
         <FeaturedProjects projects={featured} />
+        <AIWork />
         <AlsoBuilt projects={alsoBuilt} />
         <StackMap />
         <About />
